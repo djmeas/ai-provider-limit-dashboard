@@ -1,9 +1,4 @@
-CREATE TABLE `users` (
-	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
-	`email` text NOT NULL,
-	`password_hash` text NOT NULL,
-	`is_admin` integer DEFAULT false NOT NULL,
-	`created_at` integer DEFAULT (unixepoch()) NOT NULL
-);
---> statement-breakpoint
-CREATE UNIQUE INDEX `users_email_unique` ON `users` (`email`);
+-- No-op placeholder. The original migration created the now-removed `users`
+-- table from the starter template; that table is no longer part of the
+-- schema and is dropped in migration 0003 for existing dev DBs.
+SELECT 1;
