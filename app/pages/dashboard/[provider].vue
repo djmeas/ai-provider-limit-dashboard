@@ -43,45 +43,47 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onEsc))
 </script>
 
 <template>
-  <div class="drill">
-    <div class="drill__scrim" @click="onBack" />
-    <div class="drill__panel panel">
-      <header class="drill__head">
-        <SpritePortrait :provider="key" :size="96" />
-        <div>
-          <div class="drill__name">{{ fetcher.displayName }}</div>
-          <button class="drill__back" @click="onBack">← BACK</button>
-        </div>
-        <button class="drill__refresh" @click="refreshBoth">↻ REFRESH</button>
-      </header>
+  <Teleport to="body">
+    <div class="drill">
+      <div class="drill__scrim" @click="onBack" />
+      <div class="drill__panel panel">
+        <header class="drill__head">
+          <SpritePortrait :provider="key" :size="96" />
+          <div>
+            <div class="drill__name">{{ fetcher.displayName }}</div>
+            <button class="drill__back" @click="onBack">← BACK</button>
+          </div>
+          <button class="drill__refresh" @click="refreshBoth">↻ REFRESH</button>
+        </header>
 
-      <section v-if="snapshot && !snapshot.error" class="drill__primary">
-        <UsageBar
-          :percent="snapshot.usagePercent"
-          :label="snapshot.windowDescription ?? ''"
-          :threshold-yellow="25"
-          :threshold-red="10"
-        />
-      </section>
-      <section v-else-if="snapshot?.error" class="drill__error">
-        {{ snapshot.error }}
-      </section>
+        <section v-if="snapshot && !snapshot.error" class="drill__primary">
+          <UsageBar
+            :percent="snapshot.usagePercent"
+            :label="snapshot.windowDescription ?? ''"
+            :threshold-yellow="25"
+            :threshold-red="10"
+          />
+        </section>
+        <section v-else-if="snapshot?.error" class="drill__error">
+          {{ snapshot.error }}
+        </section>
 
-      <section class="drill__history">
-        <div class="drill__section-title">7-DAY HISTORY</div>
-        <HistorySparkline :points="points" />
-      </section>
+        <section class="drill__history">
+          <div class="drill__section-title">7-DAY HISTORY</div>
+          <HistorySparkline :points="points" />
+        </section>
 
-      <details class="drill__raw">
-        <summary>RAW RESPONSE</summary>
-        <pre>{{ rawJson }}</pre>
-      </details>
+        <details class="drill__raw">
+          <summary>RAW RESPONSE</summary>
+          <pre>{{ rawJson }}</pre>
+        </details>
+      </div>
     </div>
-  </div>
+  </Teleport>
 </template>
 
 <style scoped>
-.drill { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.drill { position: fixed; inset: 0; display: grid; place-items: center; z-index: 10; }
 .drill__scrim { position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
 .drill__panel {
   position: relative;
