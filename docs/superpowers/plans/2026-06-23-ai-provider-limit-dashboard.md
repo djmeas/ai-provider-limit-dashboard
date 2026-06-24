@@ -90,7 +90,7 @@
     "@types/better-sqlite3": "^7.6.13",
     "drizzle-kit": "^0.31.9",
     "happy-dom": "^15.11.7",
-    "vitest": "^2.1.8"
+    "vitest": "^3.0.0"
   }
 }
 ```
