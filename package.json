@@ -32,6 +32,7 @@
     "@nuxt/test-utils": "^3.15.4",
     "@playwright/test": "^1.49.1",
     "@types/better-sqlite3": "^7.6.13",
+    "@vue/test-utils": "^2.4.11",
     "drizzle-kit": "^0.31.9",
     "happy-dom": "^15.11.7",
     "typescript": "^6.0.3",
