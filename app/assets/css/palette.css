@@ -1,4 +1,27 @@
 :root {
-  --bg-deep: #0f172a;
-  --text-primary: #f1f5f9;
+  --bg-deep: #1a2540;
+  --bg-mid: #2a3a5e;
+  --bg-panel: #34456b;
+  --trim-gold: #d8b54a;
+  --trim-gold-dark: #8a6f24;
+  --trim-gold-darker: #5a4a18;
+  --bar-ok: #4ac060;
+  --bar-warn: #e8c040;
+  --bar-crit: #d04040;
+  --text-primary: #f4ecd4;
+  --text-muted: #9a92a8;
+  --text-error: #ff8080;
+  --shadow-inset: inset 0 0 0 2px var(--trim-gold-dark), inset 0 0 0 4px var(--trim-gold-darker);
+}
+
+.panel {
+  background: var(--bg-mid);
+  border: 2px solid var(--trim-gold);
+  box-shadow: var(--shadow-inset);
+  padding: 16px;
+}
+
+.panel--inset {
+  background: var(--bg-deep);
+  border: 2px solid var(--trim-gold-dark);
 }
