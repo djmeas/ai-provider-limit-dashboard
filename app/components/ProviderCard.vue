@@ -16,6 +16,7 @@ const errorMessage = computed(() => props.snapshot?.error ?? '')
 const showCookieExpired = computed(() =>
   errorState.value && /cookie expired|re-paste/i.test(errorMessage.value)
 )
+const hasData = computed(() => props.snapshot !== null && props.snapshot !== undefined)
 
 const percent = computed(() => {
   if (errorState.value) return 0
@@ -50,16 +51,19 @@ const resetText = computed(() => {
     <div v-else-if="errorState" class="card__error">
       {{ errorMessage }}
     </div>
+    <div v-else-if="!hasData" class="card__pending">
+      FETCHING…
+    </div>
 
     <UsageBar
-      v-if="!errorState"
+      v-if="!errorState && hasData"
       :percent="percent"
       :label="windowLabel"
       :threshold-yellow="thresholdYellow"
       :threshold-red="thresholdRed"
     />
 
-    <footer v-if="!errorState && resetText" class="card__reset">
+    <footer v-if="!errorState && hasData && resetText" class="card__reset">
       {{ resetText }}
     </footer>
   </article>
@@ -88,5 +92,12 @@ const resetText = computed(() => {
   grid-column: 2; grid-row: 2;
   color: var(--text-error);
   font-size: 10px;
+}
+.card__pending {
+  grid-column: 2; grid-row: 2;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  animation: pulse-error 1.2s ease-in-out infinite;
 }
 </style>

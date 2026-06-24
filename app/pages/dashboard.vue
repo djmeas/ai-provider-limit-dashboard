@@ -7,9 +7,12 @@ definePageMeta({ middleware: [] })
 const { snapshots, lastUpdated, refresh, refreshOne } = useDashboard()
 const { providers: providerSettings, load: loadSettings } = useSettings()
 
-const enabledKeys = computed<ProviderKey[]>(() =>
-  PROVIDER_DISPLAY_ORDER.filter((k) => snapshots.value[k])
-)
+const enabledKeys = computed<ProviderKey[]>(() => {
+  const enabled = new Set(
+    providerSettings.value.filter((p) => p.enabled).map((p) => p.providerKey)
+  )
+  return PROVIDER_DISPLAY_ORDER.filter((k) => enabled.has(k))
+})
 
 const lastUpdatedText = computed(() => {
   if (!lastUpdated.value) return 'never'

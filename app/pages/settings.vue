@@ -4,10 +4,10 @@ import { ALL_PROVIDERS } from '~~/server/providers/registry'
 
 definePageMeta({ middleware: [] })
 
-const { drafts, load, save, testConnection, lastTestResult } = useSettings()
+const { drafts, load, save, testConnection, lastTestResult, hasChanges, markDirty } = useSettings()
 onMounted(load)
 
-const dirty = computed(() => Object.values(drafts.value).length > 0)
+const dirty = computed(() => hasChanges.value)
 
 const credentialFieldFor = (kind: 'api-key' | 'cookie' | null) => {
   if (kind === 'cookie') return { type: 'textarea', placeholder: 'Cookie: session=…', label: 'Cookie Header' }
@@ -25,6 +25,7 @@ function update(key: string, patch: Partial<{
   const current = drafts.value[key]
   if (!current) return
   drafts.value[key] = { ...current, ...patch }
+  markDirty()
 }
 </script>
 

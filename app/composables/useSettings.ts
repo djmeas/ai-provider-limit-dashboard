@@ -21,6 +21,11 @@ export function useSettings() {
   const providers = useState<PublicSetting[]>('settings-providers', () => [])
   const drafts = useState<Record<string, DraftProvider>>('settings-drafts', () => ({}))
   const lastTestResult = useState<Record<string, { ok: boolean; reason?: string } | null>>('settings-test', () => ({}))
+  const hasChanges = useState<boolean>('settings-has-changes', () => false)
+
+  function markDirty() {
+    hasChanges.value = true
+  }
 
   async function load() {
     const res = await $fetch<{ providers: PublicSetting[] }>('/api/settings')
@@ -28,6 +33,7 @@ export function useSettings() {
     for (const p of res.providers) {
       drafts.value[p.providerKey] = { ...p, credentialsInput: '' }
     }
+    hasChanges.value = false
   }
 
   async function save() {
@@ -58,5 +64,5 @@ export function useSettings() {
     }
   }
 
-  return { providers, drafts, lastTestResult, load, save, testConnection }
+  return { providers, drafts, lastTestResult, hasChanges, markDirty, load, save, testConnection }
 }
