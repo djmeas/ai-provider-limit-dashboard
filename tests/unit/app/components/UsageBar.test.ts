@@ -9,11 +9,11 @@ describe('UsageBar', () => {
     expect(bar.attributes('data-severity')).toBe('ok')
   })
   it('uses warn class when red <= remaining <= yellow', () => {
-    const w = mount(UsageBar, { props: { percent: 60, label: '5h rolling', thresholdYellow: 25, thresholdRed: 10 } })
+    const w = mount(UsageBar, { props: { percent: 80, label: '5h rolling', thresholdYellow: 25, thresholdRed: 10 } })
     expect(w.find('[data-severity]').attributes('data-severity')).toBe('warn')
   })
   it('uses crit class when remaining < red threshold', () => {
-    const w = mount(UsageBar, { props: { percent: 85, label: '5h rolling', thresholdYellow: 25, thresholdRed: 10 } })
+    const w = mount(UsageBar, { props: { percent: 92, label: '5h rolling', thresholdYellow: 25, thresholdRed: 10 } })
     expect(w.find('[data-severity]').attributes('data-severity')).toBe('crit')
   })
 })
