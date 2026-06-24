@@ -16,7 +16,7 @@ export default defineEventHandler(async (event): Promise<{ snapshot: NormalizedS
   }
 
   const rows = await db.select().from(providerSettings).where(eq(providerSettings.providerKey, providerKey))
-  if (rows.length === 0) {
+  if (rows.length === 0 || !rows[0]) {
     throw createError({ statusCode: 404, statusMessage: `Provider ${providerKey} not configured` })
   }
   const plain = decryptCredentials(rows[0].credentials, encryptionKey)

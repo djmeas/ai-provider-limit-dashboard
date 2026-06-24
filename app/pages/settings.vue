@@ -22,7 +22,9 @@ function update(key: string, patch: Partial<{
   thresholdRed: number
   sortOrder: number
 }>) {
-  drafts.value[key] = { ...drafts.value[key], ...patch }
+  const current = drafts.value[key]
+  if (!current) return
+  drafts.value[key] = { ...current, ...patch }
 }
 </script>
 

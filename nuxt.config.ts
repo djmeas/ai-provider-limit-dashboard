@@ -1,4 +1,12 @@
-export default defineNuxtConfig({
+// `defineNuxtConfig` from `nuxt/config` is exported as an `interface` that
+// extends a callable type alias. TypeScript 6's interface-vs-type-alias
+// resolution does not preserve the call signature on the redeclared
+// interface, so we cast through `unknown` to a plain function shape.
+import { defineNuxtConfig } from 'nuxt/config'
+
+const defineConfig = defineNuxtConfig as unknown as (c: object) => object
+
+export default defineConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@nuxt/fonts', '@nuxtjs/tailwindcss'],

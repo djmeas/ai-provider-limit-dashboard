@@ -34,7 +34,7 @@ export function decryptCredentials(payload: string, passphrase: string): string 
   }
   const parts = payload.split(':')
   if (parts.length !== 4) throw new Error('malformed encrypted payload')
-  const [ivB64, saltB64, ctB64, tagB64] = parts
+  const [ivB64, saltB64, ctB64, tagB64] = parts as [string, string, string, string]
   const iv = Buffer.from(ivB64, 'base64')
   const salt = Buffer.from(saltB64, 'base64')
   const ciphertext = Buffer.from(ctB64, 'base64')

@@ -6,8 +6,8 @@ const H = computed(() => props.height ?? 80)
 const path = computed(() => {
   if (props.points.length === 0) return ''
   const sorted = [...props.points].sort((a, b) => a.t - b.t)
-  const minT = sorted[0].t
-  const maxT = sorted[sorted.length - 1].t
+  const minT = sorted[0]!.t
+  const maxT = sorted[sorted.length - 1]!.t
   const range = maxT - minT || 1
   return sorted.map((p, i) => {
     const x = ((p.t - minT) / range) * W.value

@@ -62,13 +62,14 @@ export function selectHeadline(windows: WindowCandidate[]): WindowCandidate {
   }))
   const maxPercent = Math.max(...clamped.map((w) => w.percent))
   const tied = clamped.filter((w) => w.percent === maxPercent)
-  if (tied.length === 1) return tied[0]
+  if (tied.length === 0) return { percent: 0, label: null }
+  if (tied.length === 1) return tied[0]!
   tied.sort((a, b) => {
-    const pa = (a.label && WINDOW_PRIORITY[a.label]) ?? 0
-    const pb = (b.label && WINDOW_PRIORITY[b.label]) ?? 0
+    const pa = a.label ? (WINDOW_PRIORITY[a.label] ?? 0) : 0
+    const pb = b.label ? (WINDOW_PRIORITY[b.label] ?? 0) : 0
     return pb - pa
   })
-  return tied[0]
+  return tied[0]!
 }
 
 export function errorSnapshot(
