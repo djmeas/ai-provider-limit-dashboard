@@ -40,9 +40,14 @@ export default defineEventHandler(async (event) => {
     const existing = await db.select().from(providerSettings).where(eq(providerSettings.providerKey, providerKey))
 
     let credentials = existing[0]?.credentials ?? ''
+    let credentialsKind: 'api-key' | 'cookie' | null = (existing[0]?.credentialsKind ?? null) as 'api-key' | 'cookie' | null
     if (incoming.credentials !== undefined && incoming.credentials !== null) {
       const json = JSON.stringify(incoming.credentials)
       credentials = encryptCredentials(json, encryptionKey)
+      const credObj = incoming.credentials as { kind?: string }
+      if (credObj && (credObj.kind === 'api-key' || credObj.kind === 'cookie')) {
+        credentialsKind = credObj.kind
+      }
     }
 
     const values = {
@@ -50,6 +55,7 @@ export default defineEventHandler(async (event) => {
       enabled: incoming.enabled ?? existing[0]?.enabled ?? false,
       displayName: incoming.displayName ?? existing[0]?.displayName ?? null,
       credentials,
+      credentialsKind,
       thresholdYellow: incoming.thresholdYellow ?? existing[0]?.thresholdYellow ?? 25,
       thresholdRed: incoming.thresholdRed ?? existing[0]?.thresholdRed ?? 10,
       pollIntervalSeconds: incoming.pollIntervalSeconds ?? existing[0]?.pollIntervalSeconds ?? 300,

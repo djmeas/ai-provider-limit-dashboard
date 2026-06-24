@@ -16,6 +16,7 @@ beforeEach(async () => {
       enabled INTEGER NOT NULL DEFAULT 0,
       display_name TEXT,
       credentials TEXT NOT NULL,
+      credentials_kind TEXT,
       threshold_yellow REAL NOT NULL DEFAULT 25,
       threshold_red REAL NOT NULL DEFAULT 10,
       poll_interval_seconds INTEGER NOT NULL DEFAULT 300,

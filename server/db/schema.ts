@@ -15,6 +15,7 @@ export const providerSettings = sqliteTable('provider_settings', {
   enabled: integer('enabled', { mode: 'boolean' }).notNull().default(false),
   displayName: text('display_name'),
   credentials: text('credentials').notNull(),
+  credentialsKind: text('credentials_kind'),
   thresholdYellow: real('threshold_yellow').notNull().default(25),
   thresholdRed: real('threshold_red').notNull().default(10),
   pollIntervalSeconds: integer('poll_interval_seconds').notNull().default(300),
