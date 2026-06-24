@@ -13,12 +13,17 @@ export interface PollCycleDeps {
   upsertSnapshot: (snapshot: NormalizedSnapshot) => Promise<void>
   staggerMs?: number
   now?: () => number
+  lastPolledAt?: Map<ProviderKey, number>
 }
 
 export async function runOnePollCycle(deps: PollCycleDeps): Promise<void> {
   const stagger = deps.staggerMs ?? 1200
   const now = deps.now ?? Date.now
+  const lastPolled = deps.lastPolledAt ?? new Map<ProviderKey, number>()
   for (const row of deps.enabledProviders) {
+    const intervalMs = Math.max(0, row.pollIntervalSeconds) * 1000
+    const last = lastPolled.get(row.providerKey) ?? 0
+    if (last > 0 && now() - last < intervalMs) continue
     const fetcher = deps.fetchers.get(row.providerKey)
     if (!fetcher) continue
     let snapshot: NormalizedSnapshot
@@ -38,6 +43,7 @@ export async function runOnePollCycle(deps: PollCycleDeps): Promise<void> {
       }
     }
     await deps.upsertSnapshot(snapshot)
+    lastPolled.set(row.providerKey, now())
     if (stagger > 0) await sleep(stagger)
   }
 }
@@ -54,6 +60,7 @@ export function startScheduler(opts: {
 }): { stop: () => void } {
   let stopped = false
   let timer: ReturnType<typeof setTimeout> | null = null
+  const lastPolledAt = new Map<ProviderKey, number>()
 
   const tick = async () => {
     if (stopped) return
@@ -63,7 +70,8 @@ export function startScheduler(opts: {
         enabledProviders: enabled,
         fetchers: opts.fetchers,
         decrypt: opts.decrypt,
-        upsertSnapshot: opts.upsertSnapshot
+        upsertSnapshot: opts.upsertSnapshot,
+        lastPolledAt
       })
     } catch (e) {
       console.error('[polling] cycle error', e instanceof Error ? e.message : String(e))

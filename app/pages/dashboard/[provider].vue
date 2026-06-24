@@ -27,7 +27,9 @@ async function refreshBoth() {
 onMounted(async () => {
   await loadHistory()
   if (!snapshot.value) await refreshOne(key.value)
+  window.addEventListener('keydown', onEsc)
 })
+onBeforeUnmount(() => window.removeEventListener('keydown', onEsc))
 
 const points = computed(() => history.value.map((r) => ({ t: r.fetchedAt, v: r.usagePercent })))
 
@@ -38,8 +40,6 @@ const rawJson = computed(() => {
 
 function onBack() { navigateTo('/dashboard') }
 function onEsc(e: KeyboardEvent) { if (e.key === 'Escape') onBack() }
-onMounted(() => window.addEventListener('keydown', onEsc))
-onBeforeUnmount(() => window.removeEventListener('keydown', onEsc))
 </script>
 
 <template>

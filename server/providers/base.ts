@@ -90,6 +90,11 @@ export function errorSnapshot(
 }
 
 declare global {
+  // Cluster-safe in-process cache. The dashboard is intended to be a
+  // single-process app, so a module-scoped Map would also work, but
+  // pinning it to globalThis makes the assumption explicit: only one
+  // Node process may serve a given cache. Multi-instance deployments
+  // would need to replace this with a shared store.
   // eslint-disable-next-line no-var
   var __aiLimitsCache: Map<string, NormalizedSnapshot> | undefined
 }

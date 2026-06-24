@@ -60,4 +60,40 @@ describe('runOnePollCycle', () => {
       error: expect.stringContaining('boom')
     })
   })
+
+  it('skips providers whose pollIntervalSeconds has not elapsed', async () => {
+    const fetchSpy = vi.fn(fakeFetcher.fetch)
+    const fetcher: ProviderFetcher = { ...fakeFetcher, fetch: fetchSpy }
+    const lastPolledAt = new Map([['anthropic', 1_000_000_000_000]])
+    const now = vi.fn(() => 1_000_000_000_000 + 60_000)
+    await runOnePollCycle({
+      enabledProviders: [{ providerKey: 'anthropic', credentials: 'enc', pollIntervalSeconds: 300 }],
+      fetchers: new Map([['anthropic', fetcher]]),
+      decrypt: async () => '{"kind":"api-key","apiKey":"x"}',
+      upsertSnapshot: upsertMock,
+      staggerMs: 0,
+      now,
+      lastPolledAt
+    })
+    expect(fetchSpy).not.toHaveBeenCalled()
+    expect(upsertMock).not.toHaveBeenCalled()
+  })
+
+  it('polls again once pollIntervalSeconds has elapsed', async () => {
+    const fetchSpy = vi.fn(fakeFetcher.fetch)
+    const fetcher: ProviderFetcher = { ...fakeFetcher, fetch: fetchSpy }
+    const lastPolledAt = new Map([['anthropic', 1_000_000_000_000]])
+    const now = vi.fn(() => 1_000_000_000_000 + (301 * 1000))
+    await runOnePollCycle({
+      enabledProviders: [{ providerKey: 'anthropic', credentials: 'enc', pollIntervalSeconds: 300 }],
+      fetchers: new Map([['anthropic', fetcher]]),
+      decrypt: async () => '{"kind":"api-key","apiKey":"x"}',
+      upsertSnapshot: upsertMock,
+      staggerMs: 0,
+      now,
+      lastPolledAt
+    })
+    expect(fetchSpy).toHaveBeenCalledOnce()
+    expect(upsertMock).toHaveBeenCalledOnce()
+  })
 })
