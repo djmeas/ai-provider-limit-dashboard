@@ -1,0 +1,29 @@
+@keyframes blip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes stat-tick {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wipe-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes pulse-error {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.blip { animation: blip 2s ease-in-out infinite; }
+.stat-tick { animation: stat-tick 240ms ease-out; }
+.wipe-in { animation: wipe-in 60ms linear; }
+.pulse-error { animation: pulse-error 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blip, .stat-tick, .wipe-in, .pulse-error { animation: none; }
+}

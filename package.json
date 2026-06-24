@@ -1,5 +1,5 @@
 {
-  "name": "nuxt-app",
+  "name": "ai-provider-limit-dashboard",
   "type": "module",
   "private": true,
   "scripts": {
@@ -12,20 +12,31 @@
     "db:migrate": "drizzle-kit migrate",
     "db:prepare": "node scripts/ensure-data-dir.mjs",
     "predb:migrate": "npm run db:prepare",
-    "predev": "npm run db:prepare"
+    "predev": "npm run db:prepare",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@nuxt/fonts": "^0.10.2",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "better-sqlite3": "^12.8.0",
     "drizzle-orm": "^0.45.1",
     "nuxt": "^4.4.2",
-    "nuxt-auth-utils": "^0.5.29",
     "vue": "^3.5.30",
     "vue-router": "^5.0.3",
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@nuxt/test-utils": "^3.15.4",
+    "@playwright/test": "^1.49.1",
     "@types/better-sqlite3": "^7.6.13",
-    "drizzle-kit": "^0.31.9"
+    "@vue/test-utils": "^2.4.11",
+    "drizzle-kit": "^0.31.9",
+    "happy-dom": "^15.11.7",
+    "typescript": "^6.0.3",
+    "vitest": "^3.0.0",
+    "vue-tsc": "^3.3.5"
   }
 }
