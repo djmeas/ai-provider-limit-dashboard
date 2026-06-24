@@ -75,6 +75,8 @@ function cardProps(key: ProviderKey) {
       <span>Next refresh in &lt; 5 min</span>
       <span>{{ enabledKeys.length }} provider{{ enabledKeys.length === 1 ? '' : 's' }} enabled</span>
     </footer>
+
+    <NuxtPage />
   </div>
 </template>
 
@@ -101,4 +103,5 @@ function cardProps(key: ProviderKey) {
   background: var(--bg-mid); border-top: 2px solid var(--trim-gold);
   color: var(--text-muted); font-size: 10px; align-items: center;
 }
+.layout > :deep(.drill) { position: absolute; inset: 0; z-index: 10; }
 </style>
